@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servidor SA-MP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Servidor SA-MP</h1>
+    <p>Base del sitio web</p>
+  </header>
+
+  <nav>
+     <a href="inicia_sesion.html">inicia sesion</a>
+    <a href="#">Información</a>
+    <a href="#">Reglas</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Bienvenido</h2>
+      <p>Aquí irá la información del servidor cuando tenga nombre, logo y datos.</p>
+    </section>
+
+    <section>
+      <h2>Estado del servidor</h2>
+      <p>IP: <span id="server-ip">Próximamente</span></p>
+      <p>Jugadores online: <span id="players">Próximamente</span></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Servidor SA-MP</p>
+  </footer>
+
+  <!-- JavaScript para IP y jugadores -->
+  <script>
+    const serverIP = "123.456.789.0"; // Cambia por la IP real
+    function updatePlayers() {
+      const playersOnline = Math.floor(Math.random() * 50); // Ejemplo: aleatorio
+      document.getElementById("server-ip").textContent = serverIP;
+      document.getElementById("players").textContent = playersOnline;
+    }
+    updatePlayers();
+    setInterval(updatePlayers, 10000); // Actualiza cada 10s
+  </script>
+
+</body>
+</html>

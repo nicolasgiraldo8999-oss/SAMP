@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicia sesión</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+  <h2>Inicia sesión</h2>
+
+  <input type="text" id="user" placeholder="Nombre_Apellido">
+  <input type="password" id="pass" placeholder="Contraseña">
+
+  <button onclick="login()">Entrar</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+function login() {
+
+  // CUENTA DE PRUEBA (simula DB)
+  const cuenta = {
+    usuario: "Juan_Perez",
+    password: "1234",
+    nivel: 7,
+    dinero: 35000,
+    trabajo: "Camionero"
+  };
+
+  const u = document.getElementById("user").value;
+  const p = document.getElementById("pass").value;
+
+  if (u === cuenta.usuario && p === cuenta.password) {
+    localStorage.setItem("datosJugador", JSON.stringify(cuenta));
+    window.location.href = "panel.html";
+  } else {
+    document.getElementById("msg").innerText = "Usuario o contraseña incorrectos";
+  }
+}
+</script>
+
+</body>
+</html>

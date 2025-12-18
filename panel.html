@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel del jugador</title>
+  <link rel="stylesheet" href="panel_style.css">
+</head>
+<body>
+
+<div class="panel-container">
+  <h2>Panel del jugador</h2>
+
+  <div class="stat">
+    <span class="emoji">😎</span>
+    <span class="label">Usuario:</span>
+    <span id="usuario" class="value"></span>
+  </div>
+
+  <div class="stat">
+    <span class="emoji">🔥</span>
+    <span class="label">Nivel:</span>
+    <span id="nivel" class="value"></span>
+  </div>
+
+  <div class="stat">
+    <span class="emoji">💵</span>
+    <span class="label">Dinero:</span>
+    <span id="dinero" class="value"></span>
+  </div>
+
+  <div class="stat">
+    <span class="emoji">🛠️</span>
+    <span class="label">Trabajo:</span>
+    <span id="trabajo" class="value"></span>
+  </div>
+
+  <button onclick="salir()" class="logout">Cerrar sesión</button>
+</div>
+
+<script>
+const datos = JSON.parse(localStorage.getItem("datosJugador"));
+
+// Redirige al login si no hay datos
+if (!datos) {
+  window.location.href = "inicia_sesion.html";
+}
+
+// Mostrar stats con emojis
+document.getElementById("usuario").textContent = datos.usuario;
+document.getElementById("nivel").textContent = datos.nivel;
+document.getElementById("dinero").textContent = datos.dinero;
+document.getElementById("trabajo").textContent = datos.trabajo;
+
+// Cerrar sesión
+function salir() {
+  localStorage.removeItem("datosJugador");
+  window.location.href = "inicia_sesion.html";
+}
+</script>
+
+</body>
+</html>
